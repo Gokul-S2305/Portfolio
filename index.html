@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gokul S — AI & Data Science</title>
+    <meta name="description"
+        content="Portfolio of Gokul S — AI & Data Science Analyst, ML Engineer, Python Developer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="pl-content">
+            <svg class="pl-ring" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" id="plCircle" />
+            </svg>
+            <span class="pl-pct" id="plPct">0%</span>
+        </div>
+    </div>
+
+    <!-- Cursor -->
+    <div id="cDot"></div>
+    <div id="cRing"></div>
+
+    <!-- Progress -->
+    <div id="scrollBar"></div>
+
+    <!-- ===== NAV ===== -->
+    <nav id="nav">
+        <a href="#hero" class="nav-brand">G<span>S</span></a>
+        <ul class="nav-list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#certs">Certs</a></li>
+            <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+        </ul>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </nav>
+    <div class="mob-nav" id="mobNav">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+        <a href="#projects">Projects</a><a href="#education">Education</a><a href="#certs">Certs</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+        <canvas id="bgCanvas"></canvas>
+        <!-- Blobs -->
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="h-eyebrow">
+                    <span class="h-dot"></span>
+                    Open to Internships &amp; Opportunities
+                </div>
+                <h1 class="h-name">
+                    <span class="h-hi">Hi, I'm</span>
+                    <span class="h-big">Gokul</span>
+                </h1>
+                <p class="h-role">
+                    <span class="role-static">I build with </span><span id="typed"></span><span
+                        class="cursor-typed">_</span>
+                </p>
+                <p class="h-desc">Emerging AI &amp; Data Science Analyst — Python · SQL · Machine Learning · Deep
+                    Learning · IoT. Anna University, Coimbatore. GPA 8.2.</p>
+                <div class="h-actions">
+                    <a href="#projects" class="btn-glow" id="viewWorkBtn">View Work ↗</a>
+                    <a href="#contact" class="btn-ghost" id="contactHeroBtn">Let's Talk</a>
+                </div>
+                <div class="h-chips">
+                    <span>Python</span><span>TensorFlow</span><span>SQL</span><span>IoT</span><span>Gen AI</span>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="orb-wrap">
+                    <div class="orb-ring r1"></div>
+                    <div class="orb-ring r2"></div>
+                    <div class="orb-ring r3"></div>
+                    <div class="orb-core">
+                        <div class="orb-glow"></div>
+                        <span class="orb-init">GS</span>
+                    </div>
+                    <div class="orb-tag ot1">🐍 Python</div>
+                    <div class="orb-tag ot2">🤖 ML / DL</div>
+                    <div class="orb-tag ot3">⚡ IoT</div>
+                    <div class="orb-tag ot4">🗄️ SQL</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hs"><span class="hs-n">3+</span><span class="hs-l">Projects</span></div>
+            <div class="hs-sep"></div>
+            <div class="hs"><span class="hs-n">7+</span><span class="hs-l">Certs</span></div>
+            <div class="hs-sep"></div>
+            <div class="hs"><span class="hs-n">8.2</span><span class="hs-l">GPA</span></div>
+            <div class="hs-sep"></div>
+            <div class="hs"><span class="hs-n">1</span><span class="hs-l">Internship</span></div>
+        </div>
+
+        <a href="#about" class="scroll-cue" id="scrollCue">
+            <div class="sc-wheel"></div>
+        </a>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="s-section">
+        <div class="wrap">
+            <div class="sec-label">01 — About</div>
+            <div class="about-grid">
+                <div class="about-card-left">
+                    <div class="avatar-box">
+                        <div class="av-bg"></div>
+                        <span class="av-letters">GS</span>
+                        <div class="av-badge">AI Engineer</div>
+                    </div>
+                    <div class="info-pills">
+                        <a href="https://www.linkedin.com/in/gokul-s-1a1b93290" target="_blank" rel="noopener"
+                            class="pill pill-li" id="aboutLinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/Gokul-S2305" target="_blank" rel="noopener" class="pill pill-gh"
+                            id="aboutGitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="about-body">
+                    <h2 class="sec-title">Turning Data<br /><em>into Decisions.</em></h2>
+                    <p>I'm <strong>Gokul S</strong>, an AI &amp; Data Science student at Anna University (GPA 8.2),
+                        passionate about building intelligent systems that solve real problems. From IoT healthcare
+                        platforms to AI-powered travel apps, I love turning ideas into working products.</p>
+                    <p>My internship at <strong>Pricol Limited</strong> sharpened my ability to work with real-world
+                        data — building tools that bridged the gap between SRD requirements and test-case databases,
+                        driving better engineering alignment.</p>
+                    <div class="about-facts">
+                        <div class="fact">
+                            <div class="fact-val">Coimbatore</div>
+                            <div class="fact-key">📍 Location</div>
+                        </div>
+                        <div class="fact">
+                            <div class="fact-val">B.Tech AI &amp; DS</div>
+                            <div class="fact-key">🎓 Degree</div>
+                        </div>
+                        <div class="fact">
+                            <div class="fact-val">gokul.sakunthala@gmail.com</div>
+                            <div class="fact-key">📧 Email</div>
+                        </div>
+                        <div class="fact">
+                            <div class="fact-val">+91 9092924061</div>
+                            <div class="fact-key">📱 Phone</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="s-section s-alt">
+        <div class="wrap">
+            <div class="sec-label">02 — Skills</div>
+            <h2 class="sec-title">What I<br /><em>Work With.</em></h2>
+
+            <!-- Row 1: Programming + AI/ML -->
+            <div class="sk-row">
+
+                <!-- Programming: icon cards -->
+                <div class="sk-block sk-prog">
+                    <div class="sk-block-head"><span class="sk-icon">💻</span>Programming</div>
+                    <div class="lang-cards">
+                        <div class="lang-card">
+                            <div class="lang-emoji">🐍</div>
+                            <div class="lang-name">Python</div>
+                        </div>
+                        <div class="lang-card">
+                            <div class="lang-emoji">⚙️</div>
+                            <div class="lang-name">C / C++</div>
+                        </div>
+                        <div class="lang-card">
+                            <div class="lang-emoji">🗄️</div>
+                            <div class="lang-name">PostgreSQL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI/ML: large rings with emoji center -->
+                <div class="sk-block sk-ai">
+                    <div class="sk-block-head"><span class="sk-icon">🧠</span>AI &amp; Machine Learning</div>
+                    <div class="sk-rings">
+                        <div class="ring-item">
+                            <div class="ring-wrap">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="rt" cx="50" cy="50" r="40" />
+                                    <circle class="rf" cx="50" cy="50" r="40" style="--p:85" />
+                                </svg>
+                                <span class="ring-emoji">📈</span>
+                            </div>
+                            <span class="ring-label">Machine Learning</span>
+                        </div>
+                        <div class="ring-item">
+                            <div class="ring-wrap">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="rt" cx="50" cy="50" r="40" />
+                                    <circle class="rf" cx="50" cy="50" r="40" style="--p:78" />
+                                </svg>
+                                <span class="ring-emoji">🔮</span>
+                            </div>
+                            <span class="ring-label">Deep Learning</span>
+                        </div>
+                        <div class="ring-item">
+                            <div class="ring-wrap">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="rt" cx="50" cy="50" r="40" />
+                                    <circle class="rf" cx="50" cy="50" r="40" style="--p:72" />
+                                </svg>
+                                <span class="ring-emoji">✨</span>
+                            </div>
+                            <span class="ring-label">Generative AI</span>
+                        </div>
+                        <div class="ring-item">
+                            <div class="ring-wrap">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="rt" cx="50" cy="50" r="40" />
+                                    <circle class="rf" cx="50" cy="50" r="40" style="--p:70" />
+                                </svg>
+                                <span class="ring-emoji">🔗</span>
+                            </div>
+                            <span class="ring-label">RAG Apps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Tools + Soft Skills -->
+            <div class="sk-row sk-row-2">
+
+                <!-- Tools: colorful badge grid -->
+                <div class="sk-block sk-tools">
+                    <div class="sk-block-head"><span class="sk-icon">🛠️</span>Tools &amp; Platforms</div>
+                    <div class="sk-tool-grid">
+                        <div class="tool-badge" data-color="orange">📊 Tableau</div>
+                        <div class="tool-badge" data-color="green">🍃 MongoDB</div>
+                        <div class="tool-badge" data-color="blue">☁️ Google Cloud</div>
+                        <div class="tool-badge" data-color="teal">📡 IoT Systems</div>
+                        <div class="tool-badge" data-color="pink">🐙 Git</div>
+                        <div class="tool-badge" data-color="purple">💻 VS Code</div>
+                        <div class="tool-badge" data-color="yellow">📈 Data Viz</div>
+                        <div class="tool-badge" data-color="red">🤖 Deep Learning</div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills: icon pill list -->
+                <div class="sk-block sk-soft">
+                    <div class="sk-block-head"><span class="sk-icon">🤝</span>Soft Skills</div>
+                    <div class="soft-pill-grid">
+                        <div class="soft-pill"><span>🎯</span>Leadership</div>
+                        <div class="soft-pill"><span>👥</span>Team Collaboration</div>
+                        <div class="soft-pill"><span>🧩</span>Problem Solving</div>
+                        <div class="soft-pill"><span>💬</span>Communication</div>
+                        <div class="soft-pill"><span>🔄</span>Adaptability</div>
+                        <div class="soft-pill"><span>⚡</span>Fast Learner</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="s-section">
+        <div class="wrap">
+            <div class="sec-label">03 — Experience</div>
+            <h2 class="sec-title">Where I've<br /><em>Worked.</em></h2>
+            <div class="exp-card" id="expPricol">
+                <div class="exp-left">
+                    <div class="exp-logo">P</div>
+                    <div class="exp-line"></div>
+                </div>
+                <div class="exp-right">
+                    <div class="exp-meta">
+                        <h3>Software Intern</h3>
+                        <div class="exp-company">Pricol Limited</div>
+                        <div class="exp-date">June – July 2023</div>
+                    </div>
+                    <div class="exp-tags"><span>Technology Centre</span><span>Software Division</span><span>Data
+                            Analysis</span></div>
+                    <p class="exp-summary">Project: <strong>"Smart Tool Development for SRD Feature vs Test Case
+                            Database Analyzing"</strong></p>
+                    <ul class="exp-list">
+                        <li>Built an automated tool to map SRD features with test-case databases</li>
+                        <li>Performed data analysis to identify coverage gaps in requirement-test alignment</li>
+                        <li>Collaborated cross-functionally with the engineering team to drive improvements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="s-section s-alt">
+        <div class="wrap">
+            <div class="sec-label">04 — Projects</div>
+            <h2 class="sec-title">Things I've<br /><em>Built.</em></h2>
+            <div class="proj-grid">
+
+                <div class="proj-card proj-featured" id="projGojo">
+                    <div class="pc-glow g-teal"></div>
+                    <div class="pc-top">
+                        <span class="pc-num">01</span>
+                        <div class="pc-ext-links">
+                            <a href="https://gojo-trip-planner.onrender.com" target="_blank" rel="noopener"
+                                id="gojoLive">↗ Live</a>
+                            <a href="https://github.com/Gokul-S2305/Gojo_V2" target="_blank" rel="noopener"
+                                id="gojoGit">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="pc-icon">✈️</div>
+                    <h3 class="pc-title">Gojo Trip Planner</h3>
+                    <p class="pc-desc">AI-powered travel platform with user auth, map recommendations, budget tracking,
+                        real-time chat, media sharing &amp; PDF exports.</p>
+                    <div class="pc-stack"><span>AI/ML</span><span>Full Stack</span><span>Maps
+                            API</span><span>Real-time</span></div>
+                    <div class="pc-status live">🟢 Live on Render</div>
+                </div>
+
+                <div class="proj-card" id="projHouse">
+                    <div class="pc-glow g-purple"></div>
+                    <div class="pc-top"><span class="pc-num">02</span></div>
+                    <div class="pc-icon">🏠</div>
+                    <h3 class="pc-title">House Price Predictor</h3>
+                    <p class="pc-desc">ML web app using regression algorithms to predict housing prices with full
+                        dataset analysis &amp; interactive prediction UI.</p>
+                    <div class="pc-stack"><span>Python</span><span>Regression</span><span>Data Analysis</span></div>
+                    <div class="pc-status">📚 Academic</div>
+                </div>
+
+                <div class="proj-card" id="projSmart">
+                    <div class="pc-glow g-pink"></div>
+                    <div class="pc-top"><span class="pc-num">03</span></div>
+                    <div class="pc-icon">🏥</div>
+                    <h3 class="pc-title">SmartMed IoT System</h3>
+                    <p class="pc-desc">IoT-based healthcare monitoring using sensors &amp; automation for real-time
+                        medical support and intelligent health alerts.</p>
+                    <div class="pc-stack">
+                        <span>IoT</span><span>Sensors</span><span>Healthcare</span><span>Automation</span>
+                    </div>
+                    <div class="pc-status">🔬 Research</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education" class="s-section">
+        <div class="wrap">
+            <div class="sec-label">05 — Education</div>
+            <h2 class="sec-title">Academic<br /><em>Journey.</em></h2>
+            <div class="edu-timeline">
+                <div class="et-item et-main" id="eduBtech">
+                    <div class="et-yr">2022 – Present</div>
+                    <div class="et-card">
+                        <div class="et-badge">Current</div>
+                        <div class="et-icon">🎓</div>
+                        <h3>B.Tech — AI &amp; Data Science</h3>
+                        <div class="et-inst">Anna University Regional Campus, Coimbatore</div>
+                        <div class="et-score">
+                            <span class="score-label">GPA</span>
+                            <span class="score-val">8.2 / 10</span>
+                            <div class="score-track">
+                                <div class="score-fill" style="--s:82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="et-item" id="eduHsc">
+                    <div class="et-yr">2020 – 2022</div>
+                    <div class="et-card">
+                        <div class="et-icon">📗</div>
+                        <h3>HSC — Class XII</h3>
+                        <div class="et-inst">Gem International School, Tiruppur</div>
+                        <div class="et-score">
+                            <span class="score-label">Score</span>
+                            <span class="score-val">90.6%</span>
+                            <div class="score-track">
+                                <div class="score-fill" style="--s:90.6%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="et-item" id="eduSslc">
+                    <div class="et-yr">2018 – 2020</div>
+                    <div class="et-card">
+                        <div class="et-icon">📘</div>
+                        <h3>SSLC — Class X</h3>
+                        <div class="et-inst">Gem International School, Tiruppur</div>
+                        <div class="et-score">
+                            <span class="score-label">Score</span>
+                            <span class="score-val">95.8%</span>
+                            <div class="score-track">
+                                <div class="score-fill" style="--s:95.8%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTS ===== -->
+    <section id="certs" class="s-section s-alt">
+        <div class="wrap">
+            <div class="sec-label">06 — Credentials</div>
+            <h2 class="sec-title">Certs &amp;<br /><em>Events.</em></h2>
+            <div class="tabs">
+                <button class="tab active" id="tabCerts" onclick="tab('certs')">Certifications</button>
+                <button class="tab" id="tabEvents" onclick="tab('events')">Conferences</button>
+            </div>
+            <div class="tab-pane active" id="paneCerts">
+                <div class="cert-bento">
+                    <div class="cb" id="certHackathon"><span class="cb-ico">🏆</span>
+                        <div>
+                            <div class="cb-name">CODE REDEMPTION Hackathon</div>
+                            <div class="cb-org">Competition</div>
+                        </div>
+                    </div>
+                    <div class="cb" id="certMongo"><span class="cb-ico">🍃</span>
+                        <div>
+                            <div class="cb-name">MongoDB &amp; AI Fundamentals</div>
+                            <div class="cb-org">MongoDB University</div>
+                        </div>
+                    </div>
+                    <div class="cb" id="certRag"><span class="cb-ico">🔗</span>
+                        <div>
+                            <div class="cb-name">Building RAG Apps</div>
+                            <div class="cb-org">MongoDB</div>
+                        </div>
+                    </div>
+                    <div class="cb" id="certGcp"><span class="cb-ico">☁️</span>
+                        <div>
+                            <div class="cb-name">Google Cloud Cyber Security</div>
+                            <div class="cb-org">Google Cloud</div>
+                        </div>
+                    </div>
+                    <div class="cb" id="certIbm"><span class="cb-ico">🤖</span>
+                        <div>
+                            <div class="cb-name">Generative AI</div>
+                            <div class="cb-org">IBM</div>
+                        </div>
+                    </div>
+                    <div class="cb" id="certExcel"><span class="cb-ico">📊</span>
+                        <div>
+                            <div class="cb-name">Microsoft Excel</div>
+                            <div class="cb-org">Coursera</div>
+                        </div>
+                    </div>
+                    <div class="cb" id="certAcc"><span class="cb-ico">💡</span>
+                        <div>
+                            <div class="cb-name">AI Fundamentals</div>
+                            <div class="cb-org">Accenture</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane" id="paneEvents">
+                <div class="events-bento">
+                    <div class="ev" id="evConf"><span>🌍</span>
+                        <div>
+                            <div class="ev-name">International Conference — Personalized Medicine &amp; Nutrition</div>
+                            <div class="ev-role">Attendee</div>
+                        </div>
+                    </div>
+                    <div class="ev" id="evNit"><span>🔐</span>
+                        <div>
+                            <div class="ev-name">Cybersecurity Workshop at NIT</div>
+                            <div class="ev-role">Attendee</div>
+                        </div>
+                    </div>
+                    <div class="ev" id="evGenai"><span>🤖</span>
+                        <div>
+                            <div class="ev-name">Applied Gen AI — Hands-on Training Workshop</div>
+                            <div class="ev-role">Attendee</div>
+                        </div>
+                    </div>
+                    <div class="ev" id="evTreasure"><span>🎯</span>
+                        <div>
+                            <div class="ev-name">Treasure Hunt — College Fest</div>
+                            <div class="ev-role">Organizer</div>
+                        </div>
+                    </div>
+                    <div class="ev" id="evFreshers"><span>🎉</span>
+                        <div>
+                            <div class="ev-name">Freshers' Day Event</div>
+                            <div class="ev-role">Coordinator</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="s-section">
+        <div class="wrap">
+            <div class="sec-label">07 — Contact</div>
+            <h2 class="sec-title">Let's Build<br /><em>Together.</em></h2>
+            <p class="ct-sub">I'm open to internships, collaborations and exciting AI projects. Drop a message!</p>
+            <div class="ct-grid">
+                <div class="ct-info">
+                    <a href="https://mail.google.com/mail/?view=cm&to=gokul.sakunthala@gmail.com" target="_blank"
+                        rel="noopener" class="ct-card" id="ctEmail">
+                        <span class="ct-ico">📧</span>
+                        <div>
+                            <div class="ct-lbl">Email</div>
+                            <div class="ct-val">gokul.sakunthala@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="tel:+919092924061" class="ct-card" id="ctPhone">
+                        <span class="ct-ico">📱</span>
+                        <div>
+                            <div class="ct-lbl">Phone</div>
+                            <div class="ct-val">+91 9092924061</div>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/gokul-s-1a1b93290" target="_blank" rel="noopener"
+                        class="ct-card" id="ctLinkedIn">
+                        <span class="ct-ico">💼</span>
+                        <div>
+                            <div class="ct-lbl">LinkedIn</div>
+                            <div class="ct-val">gokul-s-1a1b93290</div>
+                        </div>
+                    </a>
+                    <a href="https://github.com/Gokul-S2305" target="_blank" rel="noopener" class="ct-card"
+                        id="ctGitHub">
+                        <span class="ct-ico">🐙</span>
+                        <div>
+                            <div class="ct-lbl">GitHub</div>
+                            <div class="ct-val">Gokul-S2305</div>
+                        </div>
+                    </a>
+                </div>
+                <form class="ct-form" id="ctForm" onsubmit="sendMsg(event)">
+                    <div class="fi"><input id="fi-name" type="text" placeholder="Your Name" required /></div>
+                    <div class="fi"><input id="fi-email" type="email" placeholder="Your Email" required /></div>
+                    <div class="fi"><input id="fi-subj" type="text" placeholder="Subject" /></div>
+                    <div class="fi"><textarea id="fi-msg" placeholder="Your Message" rows="5" required></textarea></div>
+                    <button type="submit" class="btn-glow btn-wide" id="ctSubmit">Send via Gmail ↗</button>
+                    <div class="ct-ok" id="ctOk">✅ Opening Gmail — message ready to send!</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="footer">
+        <div class="wrap ft-inner">
+            <div class="ft-brand">G<span>S</span>.</div>
+            <p>Building the future with AI &amp; Data Science</p>
+            <div class="ft-links">
+                <a href="https://www.linkedin.com/in/gokul-s-1a1b93290" target="_blank" rel="noopener"
+                    id="ftLi">LinkedIn</a>
+                <a href="https://github.com/Gokul-S2305" target="_blank" rel="noopener" id="ftGh">GitHub</a>
+                <a href="mailto:gokul.sakunthala@gmail.com" id="ftMail">Email</a>
+            </div>
+            <p class="ft-copy">© 2025 Gokul S · Crafted with ❤️ &amp; Code</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

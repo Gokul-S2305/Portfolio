@@ -101,6 +101,18 @@ a {
     top: 1rem;
 }
 
+/* ---------- 3D Neural background canvas ---------- */
+
+.neural-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+}
+
 /* ---------- Scroll progress ---------- */
 
 .scroll-progress {
@@ -110,7 +122,7 @@ a {
     z-index: 150;
     width: 100%;
     height: 2px;
-    background: var(--blue);
+    background: linear-gradient(90deg, var(--blue), var(--coral));
     transform: scaleX(0);
     transform-origin: left;
 }
@@ -133,9 +145,10 @@ a {
     padding: 0.45rem 0.55rem 0.45rem 0.95rem;
     border: 1px solid var(--rule);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--panel) 86%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--panel) 84%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -16px color-mix(in srgb, var(--ink) 24%, transparent);
 }
 
 .brand {
@@ -210,6 +223,8 @@ a {
 /* ---------- Main ---------- */
 
 .main {
+    position: relative;
+    z-index: 1;
     min-width: 0;
 }
 
@@ -269,17 +284,20 @@ h2::after {
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.25s ease-out, border-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, filter 0.2s ease, box-shadow 0.25s ease;
     will-change: transform;
 }
 
 .btn-primary {
     background: var(--blue);
     color: var(--on-blue);
+    box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--blue) 55%, transparent);
 }
 
 .btn-primary:hover {
-    filter: brightness(0.92);
+    filter: brightness(0.94);
+    box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--blue) 65%, transparent);
 }
 
 .btn-outline {
@@ -291,6 +309,7 @@ h2::after {
 .btn-outline:hover {
     border-color: var(--blue);
     color: var(--blue);
+    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--blue) 40%, transparent);
 }
 
 .btn:disabled {
@@ -401,39 +420,102 @@ h2::after {
 /* ---------- Model card ---------- */
 
 .model-card-wrap {
-    perspective: 900px;
+    position: relative;
+    perspective: 1100px;
+    transform-style: preserve-3d;
     min-width: 0;
+}
+
+.model-card-aura {
+    position: absolute;
+    inset: -18px;
+    z-index: 0;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--blue) 30%, transparent), transparent 55%),
+        radial-gradient(circle at 82% 80%, color-mix(in srgb, var(--coral) 22%, transparent), transparent 58%);
+    filter: blur(28px);
+    opacity: 0.75;
+    transform: translateZ(-50px);
+    pointer-events: none;
+    animation: aura-orbit 9s ease-in-out infinite alternate;
+}
+
+@keyframes aura-orbit {
+    0% {
+        transform: translateZ(-50px) translate3d(-6px, -4px, 0) scale(0.98);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateZ(-50px) translate3d(8px, 6px, 0) scale(1.04);
+        opacity: 0.85;
+    }
 }
 
 .model-card {
     position: relative;
-    overflow: hidden;
-    border: 1px solid var(--rule);
+    z-index: 1;
+    border: 1px solid color-mix(in srgb, var(--blue) 22%, var(--rule));
     border-radius: 12px;
-    background: var(--panel);
+    background: color-mix(in srgb, var(--panel) 94%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transform-style: preserve-3d;
-    transition: transform 0.3s ease-out;
+    box-shadow:
+        0 26px 54px -24px color-mix(in srgb, var(--ink) 22%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--blue) 8%, transparent);
+    transition: border-color 0.3s ease, box-shadow 0.35s ease;
     will-change: transform;
 }
 
-.model-card::before {
+.model-card:hover {
+    border-color: color-mix(in srgb, var(--blue) 52%, var(--rule));
+    box-shadow:
+        0 34px 68px -22px color-mix(in srgb, var(--blue) 24%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+
+.model-sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translateZ(1px);
+}
+
+.model-sheen::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%);
+    background:
+        radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 16%, transparent), transparent 68%),
+        linear-gradient(calc(115deg + var(--tilt-deg, 0deg)), transparent 30%, color-mix(in srgb, var(--panel) 32%, transparent) 50%, transparent 70%);
     opacity: 0;
     transition: opacity 0.3s ease;
-    pointer-events: none;
 }
 
-.model-card:hover::before {
+.model-card:hover .model-sheen::before {
     opacity: 1;
 }
 
-.model-card > * {
+.model-card > *:not(.model-sheen) {
     position: relative;
     z-index: 1;
+}
+
+.model-topbar {
+    transform: translateZ(14px);
+}
+
+.model-head {
+    transform: translateZ(26px);
+}
+
+.model-rows {
+    transform: translateZ(16px);
 }
 
 .js .model-card.card-in .mc-row {
@@ -516,6 +598,8 @@ h2::after {
     font-family: var(--font-mono);
     font-size: 0.82rem;
     font-weight: 600;
+    transform: translateZ(10px);
+    box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--blue) 32%, transparent);
 }
 
 .model-rows {
@@ -528,6 +612,11 @@ h2::after {
     gap: 1rem;
     padding: 0.75rem 1.4rem;
     border-top: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.model-row:hover {
+    background: color-mix(in srgb, var(--blue) 5%, transparent);
 }
 
 .model-row dt {
@@ -570,13 +659,23 @@ h2::after {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
+    perspective: 900px;
 }
 
 .fact-tile {
+    position: relative;
     padding: 1.15rem 1.25rem;
     border: 1px solid var(--rule);
     border-radius: var(--radius-card);
     background: var(--panel);
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.fact-tile:hover {
+    border-color: color-mix(in srgb, var(--blue) 55%, var(--rule));
+    box-shadow: 0 18px 34px -16px color-mix(in srgb, var(--blue) 24%, transparent);
 }
 
 .fact-value {
@@ -587,6 +686,7 @@ h2::after {
     line-height: 1.2;
     color: var(--ink);
     overflow-wrap: anywhere;
+    transform: translateZ(20px);
 }
 
 .fact-label {
@@ -594,6 +694,7 @@ h2::after {
     margin-top: 0.3rem;
     color: var(--muted);
     font-size: 0.88rem;
+    transform: translateZ(10px);
 }
 
 .about-links {
@@ -615,6 +716,10 @@ h2::after {
 
 /* ---------- Projects ---------- */
 
+#work {
+    perspective: 1400px;
+}
+
 .proj {
     position: relative;
     display: flex;
@@ -623,8 +728,9 @@ h2::after {
     border: 1px solid var(--rule);
     border-radius: var(--radius-card);
     background: var(--panel);
-    overflow: hidden;
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    transform-style: preserve-3d;
+    transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    will-change: transform;
 }
 
 .proj::before {
@@ -632,24 +738,58 @@ h2::after {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 12%, transparent), transparent 70%);
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
 }
 
-.proj:hover {
-    border-color: var(--blue);
-    transform: translateY(-3px);
+.proj::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), var(--coral), transparent);
+    opacity: 0;
+    transform: translateZ(2px);
+    transition: opacity 0.3s ease;
+    pointer-events: none;
 }
 
-.proj:hover::before {
+.proj:hover {
+    border-color: color-mix(in srgb, var(--blue) 60%, var(--rule));
+    box-shadow:
+        0 24px 44px -22px color-mix(in srgb, var(--blue) 26%, transparent),
+        0 8px 20px -12px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.proj:hover::before,
+.proj:hover::after {
     opacity: 1;
 }
 
 .proj > * {
     position: relative;
     z-index: 1;
+}
+
+.proj header {
+    transform: translateZ(18px);
+}
+
+.proj .tag {
+    transform: translateZ(8px);
+}
+
+.proj p,
+.proj dl {
+    transform: translateZ(10px);
+}
+
+.proj footer {
+    transform: translateZ(16px);
 }
 
 .proj-featured {
@@ -777,6 +917,7 @@ h2::after {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
     margin-top: 1.25rem;
+    perspective: 1200px;
 }
 
 .also-built {
@@ -793,6 +934,8 @@ h2::after {
     margin-bottom: 1.75rem;
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .marquee-track {
@@ -836,6 +979,11 @@ h2::after {
 .stack-cell {
     padding: 1.35rem;
     background: var(--panel);
+    transition: background-color 0.25s ease;
+}
+
+.stack-cell:hover {
+    background: color-mix(in srgb, var(--panel) 94%, var(--blue));
 }
 
 .stack-cell h3 {
@@ -850,6 +998,7 @@ h2::after {
     flex-wrap: wrap;
     gap: 0.45rem;
     list-style: none;
+    perspective: 600px;
 }
 
 .chip-list li {
@@ -860,6 +1009,15 @@ h2::after {
     color: var(--ink);
     font-size: 0.88rem;
     font-weight: 500;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+    will-change: transform;
+}
+
+.chip-list li:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: translate3d(0, -3px, 18px) rotateX(8deg);
+    box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--blue) 42%, transparent);
 }
 
 /* ---------- Timeline (Experience / Education) ---------- */
@@ -894,6 +1052,20 @@ h2::after {
 
 .tl-item--blue::before {
     background: var(--blue);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 45%, transparent);
+    animation: node-ping 2.6s ease-out infinite;
+}
+
+@keyframes node-ping {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 50%, transparent);
+    }
+    70% {
+        box-shadow: 0 0 0 9px color-mix(in srgb, var(--blue) 0%, transparent);
+    }
+    100% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 0%, transparent);
+    }
 }
 
 .tl-date {
@@ -938,23 +1110,35 @@ h2::after {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+    perspective: 1000px;
 }
 
 .cred-card {
+    position: relative;
     padding: 1.6rem;
     border: 1px solid var(--rule);
     border-radius: var(--radius-card);
     background: var(--panel);
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+    will-change: transform;
+}
+
+.cred-card:hover {
+    border-color: color-mix(in srgb, var(--blue) 55%, var(--rule));
+    box-shadow: 0 22px 40px -22px color-mix(in srgb, var(--blue) 24%, transparent);
 }
 
 .cred-card h3 {
     font-size: 1.15rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
+    transform: translateZ(18px);
 }
 
 .cred-list {
     list-style: none;
+    transform: translateZ(10px);
 }
 
 .cred-list li {
@@ -1219,9 +1403,49 @@ h2::after {
     }
 }
 
+.fact-tile.is-tilting,
+.proj.is-tilting,
+.cred-card.is-tilting {
+    transition: transform 0.08s linear, border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+/* ---------- 3D Scroll reveal ---------- */
+
+.js .reveal-3d {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(9deg) translate3d(0, 26px, -28px);
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        border-color 0.25s ease,
+        box-shadow 0.35s ease;
+}
+
+.js .reveal-3d.is-visible {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0);
+}
+
 /* ---------- Reduced motion: static page ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+    .neural-bg {
+        display: none;
+    }
+
+    .model-card-aura,
+    .tl-item--blue::before {
+        animation: none;
+    }
+
+    .js .reveal-3d {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .chip-list li:hover {
+        transform: none;
+    }
     html {
         scroll-behavior: auto;
     }

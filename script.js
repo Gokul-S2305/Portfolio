@@ -2,11 +2,14 @@
    Gokul S — portfolio script
    1. Scroll progress
    2. Typewriter (hero)
-   3. Magnetic hero buttons
-   4. Model-card tilt + card spotlight/glow
-   5. Active-nav pill (IntersectionObserver)
-   6. Fact count-up
-   7. Contact form (Formspree, or mailto fallback)
+   3. 3D Magnetic hero buttons
+   4. Model-card 3D levitation, tilt + holographic sheen
+   5. 3D Interactive tilt cards (projects, facts, credentials)
+   6. 3D Scroll reveal
+   7. Active-nav pill (IntersectionObserver)
+   8. Fact count-up
+   9. 3D Neural network & latent-space canvas
+   10. Contact form (Formspree, or mailto fallback)
    ================================================== */
 
 'use strict';
@@ -104,7 +107,7 @@ if (typedEl) {
 }
 
 /* --------------------------------------------------
-   3. Magnetic hero buttons
+   3. 3D Magnetic hero buttons
    -------------------------------------------------- */
 
 if (!prefersReducedMotion && finePointer) {
@@ -121,7 +124,11 @@ if (!prefersReducedMotion && finePointer) {
                 x = (x / length) * 6;
                 y = (y / length) * 6;
             }
-            btn.style.transform = 'translate(' + x.toFixed(2) + 'px, ' + y.toFixed(2) + 'px)';
+            const rotX = (-relY * 14).toFixed(2);
+            const rotY = (relX * 14).toFixed(2);
+            btn.style.transform =
+                'perspective(500px) translate3d(' + x.toFixed(2) + 'px, ' + y.toFixed(2) + 'px, 8px) ' +
+                'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
         });
         btn.addEventListener('pointerleave', function () {
             btn.style.transform = '';
@@ -130,7 +137,7 @@ if (!prefersReducedMotion && finePointer) {
 }
 
 /* --------------------------------------------------
-   4. Spotlight variables (--mx / --my) for cards
+   4. Spotlight + 3D levitation / tilt for Model Card
    -------------------------------------------------- */
 
 function trackPointer(event, el) {
@@ -139,36 +146,183 @@ function trackPointer(event, el) {
     el.style.setProperty('--my', (event.clientY - rect.top) + 'px');
 }
 
-document.querySelectorAll('.proj').forEach(function (card) {
-    card.addEventListener('pointermove', function (event) {
-        trackPointer(event, card);
-    });
-});
-
-/* Model-card tilt + glow (mouse only, motion allowed) */
+/* Model-card 3D ambient levitation + pointer tilt + sheen */
 const modelCard = document.getElementById('modelCard');
 
 if (modelCard) {
-    // Entry animation: rows stagger in once on load (the page's only entrance)
+    // Entry animation: rows stagger in once on load
     requestAnimationFrame(function () {
         modelCard.classList.add('card-in');
     });
 
-    modelCard.addEventListener('pointermove', function (event) {
-        trackPointer(event, modelCard);
-        if (prefersReducedMotion || !finePointer) return;
-        if (event.pointerType && event.pointerType !== 'mouse') return;
-        const rect = modelCard.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width;
-        const py = (event.clientY - rect.top) / rect.height;
-        const rotateY = (px - 0.5) * 16;
-        const rotateX = (0.5 - py) * 16;
-        modelCard.style.transform =
-            'rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg)';
+    if (!prefersReducedMotion) {
+        let mcHovered = false;
+        let mcVisible = true;
+        let curRx = 0;
+        let curRy = 0;
+        let curTz = 0;
+        let curTy = 0;
+        let targetRx = 0;
+        let targetRy = 0;
+        let targetTz = 0;
+        let mcRafId = null;
+
+        modelCard.addEventListener('pointerenter', function (event) {
+            if (!finePointer || (event.pointerType && event.pointerType !== 'mouse')) return;
+            mcHovered = true;
+        });
+
+        modelCard.addEventListener('pointermove', function (event) {
+            trackPointer(event, modelCard);
+            if (!finePointer || (event.pointerType && event.pointerType !== 'mouse')) return;
+            const rect = modelCard.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width;
+            const py = (event.clientY - rect.top) / rect.height;
+            targetRy = (px - 0.5) * 18;
+            targetRx = (0.5 - py) * 16;
+            targetTz = 14;
+            modelCard.style.setProperty('--tilt-deg', ((px - 0.5) * 45).toFixed(1) + 'deg');
+        });
+
+        modelCard.addEventListener('pointerleave', function () {
+            mcHovered = false;
+            targetTz = 0;
+            modelCard.style.setProperty('--tilt-deg', '0deg');
+        });
+
+        function tickModelCard(now) {
+            if (!mcVisible || document.hidden) {
+                mcRafId = null;
+                return;
+            }
+            const t = now * 0.001;
+            const idleRx = Math.sin(t * 0.85) * 2.2;
+            const idleRy = Math.cos(t * 0.65) * 2.8;
+            const idleTy = Math.sin(t * 1.05) * 4.5;
+
+            const goalRx = mcHovered ? targetRx : idleRx;
+            const goalRy = mcHovered ? targetRy : idleRy;
+            const goalTz = mcHovered ? targetTz : 0;
+            const goalTy = mcHovered ? 0 : idleTy;
+
+            curRx += (goalRx - curRx) * 0.1;
+            curRy += (goalRy - curRy) * 0.1;
+            curTz += (goalTz - curTz) * 0.1;
+            curTy += (goalTy - curTy) * 0.08;
+
+            modelCard.style.transform =
+                'translate3d(0, ' + curTy.toFixed(2) + 'px, ' + curTz.toFixed(2) + 'px) ' +
+                'rotateX(' + curRx.toFixed(2) + 'deg) rotateY(' + curRy.toFixed(2) + 'deg)';
+
+            mcRafId = requestAnimationFrame(tickModelCard);
+        }
+
+        const mcObserver = new IntersectionObserver(
+            function (entries) {
+                mcVisible = entries[0].isIntersecting;
+                if (mcVisible && !mcRafId && !document.hidden) {
+                    mcRafId = requestAnimationFrame(tickModelCard);
+                }
+            },
+            { threshold: 0.05 }
+        );
+        mcObserver.observe(modelCard);
+
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && mcVisible && !mcRafId) {
+                mcRafId = requestAnimationFrame(tickModelCard);
+            }
+        });
+
+        mcRafId = requestAnimationFrame(tickModelCard);
+    }
+}
+
+/* --------------------------------------------------
+   5. 3D Interactive tilt cards (projects, facts, credentials)
+   -------------------------------------------------- */
+
+function bindTilt3D(selector, maxDeg, liftPx) {
+    document.querySelectorAll(selector).forEach(function (card) {
+        card.addEventListener('pointerenter', function (event) {
+            if (prefersReducedMotion || !finePointer) return;
+            if (event.pointerType && event.pointerType !== 'mouse') return;
+            card.classList.remove('reveal-3d', 'is-visible');
+            card.style.removeProperty('--reveal-delay');
+            card.classList.add('is-tilting');
+        });
+
+        card.addEventListener('pointermove', function (event) {
+            trackPointer(event, card);
+            if (prefersReducedMotion || !finePointer) return;
+            if (event.pointerType && event.pointerType !== 'mouse') return;
+            const rect = card.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width;
+            const py = (event.clientY - rect.top) / rect.height;
+            const rx = ((0.5 - py) * 2 * maxDeg).toFixed(2);
+            const ry = ((px - 0.5) * 2 * maxDeg).toFixed(2);
+            card.style.transform =
+                'perspective(1000px) translate3d(0, -4px, ' + liftPx + 'px) ' +
+                'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        });
+
+        card.addEventListener('pointerleave', function () {
+            card.classList.remove('is-tilting');
+            card.style.transform = '';
+        });
+    });
+}
+
+bindTilt3D('.proj-featured', 4.5, 8);
+bindTilt3D('.proj-grid .proj', 7.5, 10);
+bindTilt3D('.fact-tile', 10, 10);
+bindTilt3D('.cred-card', 6.5, 8);
+
+/* --------------------------------------------------
+   6. 3D Scroll reveal
+   -------------------------------------------------- */
+
+if (!prefersReducedMotion) {
+    const revealGroups = [
+        '.fact-tile',
+        '.proj',
+        '.stack-cell',
+        '.tl-item',
+        '.cred-card',
+        '.contact-form'
+    ];
+    const revealEls = document.querySelectorAll(revealGroups.join(', '));
+
+    revealEls.forEach(function (el) {
+        const parent = el.parentElement;
+        const siblings = parent ? Array.from(parent.children).filter(function (c) {
+            return c.matches(revealGroups.join(', '));
+        }) : [];
+        const index = Math.max(0, siblings.indexOf(el));
+        el.style.setProperty('--reveal-delay', Math.min(index * 70, 280) + 'ms');
+        el.classList.add('reveal-3d');
     });
 
-    modelCard.addEventListener('pointerleave', function () {
-        modelCard.style.transform = '';
+    const revealObserver = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                el.classList.add('is-visible');
+                revealObserver.unobserve(el);
+
+                const delay = parseInt(el.style.getPropertyValue('--reveal-delay') || '0', 10);
+                setTimeout(function () {
+                    el.classList.remove('reveal-3d', 'is-visible');
+                    el.style.removeProperty('--reveal-delay');
+                }, 800 + delay);
+            });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    revealEls.forEach(function (el) {
+        revealObserver.observe(el);
     });
 }
 
@@ -274,7 +428,301 @@ if (projectsCountEl && !prefersReducedMotion) {
 }
 
 /* --------------------------------------------------
-   7. Contact form
+   9. 3D Neural network & latent-space canvas
+   -------------------------------------------------- */
+
+const neuralCanvas = document.getElementById('neuralBg');
+
+if (neuralCanvas && !prefersReducedMotion) {
+    const ctx = neuralCanvas.getContext('2d');
+    if (ctx) {
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let palette = readThemeColors();
+
+        function parseColor(cssColor, fallback) {
+            const temp = document.createElement('span');
+            temp.style.color = cssColor || fallback;
+            document.body.appendChild(temp);
+            const computed = getComputedStyle(temp).color;
+            document.body.removeChild(temp);
+            const match = computed.match(/\d+/g);
+            if (!match || match.length < 3) return [35, 64, 240];
+            return [Number(match[0]), Number(match[1]), Number(match[2])];
+        }
+
+        function readThemeColors() {
+            const styles = getComputedStyle(document.documentElement);
+            const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            return {
+                dark: dark,
+                blue: parseColor(styles.getPropertyValue('--blue').trim(), '#2340F0'),
+                coral: parseColor(styles.getPropertyValue('--coral').trim(), '#F2552F'),
+                muted: parseColor(styles.getPropertyValue('--muted').trim(), '#566075')
+            };
+        }
+
+        function rgba(rgb, alpha) {
+            return 'rgba(' + rgb[0] + ', ' + rgb[1] + ', ' + rgb[2] + ', ' + alpha.toFixed(3) + ')';
+        }
+
+        const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (typeof colorSchemeQuery.addEventListener === 'function') {
+            colorSchemeQuery.addEventListener('change', function () {
+                palette = readThemeColors();
+            });
+        }
+
+        const nodes = [];
+        const edges = [];
+        const pulses = [];
+
+        function buildNetwork() {
+            nodes.length = 0;
+            edges.length = 0;
+            pulses.length = 0;
+
+            const isCompact = width < 768;
+            const count = isCompact ? 34 : 64;
+            const spreadX = Math.max(width * 0.62, 420);
+            const spreadY = Math.max(height * 0.58, 360);
+            const spreadZ = 340;
+
+            for (let i = 0; i < count; i++) {
+                // Bias a portion of nodes into a structured multi-layer neural cluster
+                const isStructured = i < count * 0.55;
+                let x, y, z;
+                if (isStructured) {
+                    const layer = i % 4; // 4-layer neural depth
+                    const layerNorm = (layer - 1.5) / 1.5;
+                    x = layerNorm * (spreadX * 0.42) + (Math.random() - 0.5) * 110;
+                    y = (Math.random() - 0.5) * spreadY * 0.85;
+                    z = (Math.random() - 0.5) * spreadZ;
+                } else {
+                    x = (Math.random() - 0.5) * spreadX * 1.15;
+                    y = (Math.random() - 0.5) * spreadY * 1.15;
+                    z = (Math.random() - 0.5) * spreadZ * 1.1;
+                }
+
+                nodes.push({
+                    bx: x,
+                    by: y,
+                    bz: z,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.4 + Math.random() * 0.6,
+                    radius: 1.6 + Math.random() * 2.0,
+                    accent: Math.random() < 0.22 ? 'coral' : 'blue',
+                    flash: 0
+                });
+            }
+
+            const maxDist = isCompact ? 175 : 210;
+            for (let i = 0; i < nodes.length; i++) {
+                let connections = 0;
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].bx - nodes[j].bx;
+                    const dy = nodes[i].by - nodes[j].by;
+                    const dz = nodes[i].bz - nodes[j].bz;
+                    const dist = Math.hypot(dx, dy, dz);
+                    if (dist < maxDist && connections < 4) {
+                        edges.push({ a: i, b: j, dist: dist });
+                        connections++;
+                    }
+                }
+            }
+        }
+
+        function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            neuralCanvas.width = Math.floor(width * dpr);
+            neuralCanvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            buildNetwork();
+        }
+
+        let pointerX = 0;
+        let pointerY = 0;
+        let smoothX = 0;
+        let smoothY = 0;
+
+        if (finePointer) {
+            window.addEventListener('pointermove', function (event) {
+                pointerX = (event.clientX / Math.max(width, 1) - 0.5) * 2;
+                pointerY = (event.clientY / Math.max(height, 1) - 0.5) * 2;
+            }, { passive: true });
+        }
+
+        function spawnPulse() {
+            if (!edges.length || pulses.length > 18) return;
+            const edge = edges[Math.floor(Math.random() * edges.length)];
+            const reverse = Math.random() < 0.5;
+            pulses.push({
+                from: reverse ? edge.b : edge.a,
+                to: reverse ? edge.a : edge.b,
+                t: 0,
+                speed: 0.012 + Math.random() * 0.014,
+                color: Math.random() < 0.25 ? 'coral' : 'blue'
+            });
+        }
+
+        let bgRafId = null;
+        let lastPulseAt = 0;
+
+        function renderNeural(now) {
+            if (document.hidden) {
+                bgRafId = null;
+                return;
+            }
+
+            const t = now * 0.001;
+            if (now - lastPulseAt > 240) {
+                spawnPulse();
+                lastPulseAt = now;
+            }
+
+            smoothX += (pointerX - smoothX) * 0.04;
+            smoothY += (pointerY - smoothY) * 0.04;
+
+            const scrollRatio = Math.min(window.scrollY / Math.max(document.documentElement.scrollHeight - height, 1), 1);
+            const rotY = t * 0.08 + smoothX * 0.28 + scrollRatio * 0.65;
+            const rotX = Math.sin(t * 0.14) * 0.09 - smoothY * 0.22 + scrollRatio * 0.25;
+
+            const cosY = Math.cos(rotY);
+            const sinY = Math.sin(rotY);
+            const cosX = Math.cos(rotX);
+            const sinX = Math.sin(rotX);
+
+            const focal = 720;
+            const cx = width * 0.54;
+            const cy = height * 0.46;
+
+            ctx.clearRect(0, 0, width, height);
+
+            const projected = new Array(nodes.length);
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                const driftX = n.bx + Math.sin(t * n.speed + n.phase) * 9;
+                const driftY = n.by + Math.cos(t * n.speed * 0.9 + n.phase) * 9;
+                const driftZ = n.bz + Math.sin(t * n.speed * 0.7 + n.phase) * 12;
+
+                // 3D rotation around Y then X
+                const x1 = driftX * cosY - driftZ * sinY;
+                const z1 = driftX * sinY + driftZ * cosY;
+                const y2 = driftY * cosX - z1 * sinX;
+                const z2 = driftY * sinX + z1 * cosX;
+
+                const depth = focal + z2 + 240;
+                const scale = depth > 40 ? focal / depth : 0.01;
+                const sx = cx + x1 * scale;
+                const sy = cy + y2 * scale;
+                const depthAlpha = Math.max(0.12, Math.min(1, (320 - z2) / 540));
+
+                n.flash *= 0.93;
+                projected[i] = { x: sx, y: sy, z: z2, scale: scale, alpha: depthAlpha };
+            }
+
+            const baseEdgeAlpha = palette.dark ? 0.16 : 0.11;
+            const baseNodeAlpha = palette.dark ? 0.55 : 0.42;
+
+            // Draw 3D synaptic edges
+            ctx.lineWidth = 1;
+            for (let i = 0; i < edges.length; i++) {
+                const e = edges[i];
+                const pa = projected[e.a];
+                const pb = projected[e.b];
+                const avgAlpha = (pa.alpha + pb.alpha) * 0.5;
+                ctx.strokeStyle = rgba(palette.blue, baseEdgeAlpha * avgAlpha);
+                ctx.beginPath();
+                ctx.moveTo(pa.x, pa.y);
+                ctx.lineTo(pb.x, pb.y);
+                ctx.stroke();
+            }
+
+            // Draw traveling 3D neural activation pulses
+            for (let i = pulses.length - 1; i >= 0; i--) {
+                const p = pulses[i];
+                p.t += p.speed;
+                if (p.t >= 1) {
+                    nodes[p.to].flash = 1;
+                    pulses.splice(i, 1);
+                    continue;
+                }
+                const pa = projected[p.from];
+                const pb = projected[p.to];
+                const px = pa.x + (pb.x - pa.x) * p.t;
+                const py = pa.y + (pb.y - pa.y) * p.t;
+                const pScale = pa.scale + (pb.scale - pa.scale) * p.t;
+                const pAlpha = (pa.alpha + (pb.alpha - pa.alpha) * p.t) * (palette.dark ? 0.9 : 0.78);
+                const rgb = p.color === 'coral' ? palette.coral : palette.blue;
+
+                // Soft glowing trail
+                const tailT = Math.max(0, p.t - 0.18);
+                const tx = pa.x + (pb.x - pa.x) * tailT;
+                const ty = pa.y + (pb.y - pa.y) * tailT;
+                ctx.strokeStyle = rgba(rgb, pAlpha * 0.65);
+                ctx.lineWidth = 1.6 * pScale;
+                ctx.beginPath();
+                ctx.moveTo(tx, ty);
+                ctx.lineTo(px, py);
+                ctx.stroke();
+
+                ctx.fillStyle = rgba(rgb, pAlpha);
+                ctx.beginPath();
+                ctx.arc(px, py, Math.max(1.2, 2.3 * pScale), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Draw 3D nodes (back-to-front sorted by z)
+            const order = nodes.map(function (_, idx) { return idx; }).sort(function (i, j) {
+                return projected[j].z - projected[i].z;
+            });
+
+            for (let k = 0; k < order.length; k++) {
+                const idx = order[k];
+                const n = nodes[idx];
+                const p = projected[idx];
+                const rgb = n.accent === 'coral' ? palette.coral : palette.blue;
+                const r = Math.max(1, n.radius * p.scale);
+
+                if (n.flash > 0.04) {
+                    ctx.strokeStyle = rgba(rgb, n.flash * p.alpha * 0.55);
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, r + (1 - n.flash) * 9 * p.scale, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = rgba(rgb, (baseNodeAlpha + n.flash * 0.45) * p.alpha);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            bgRafId = requestAnimationFrame(renderNeural);
+        }
+
+        resizeCanvas();
+        let resizeTimer = null;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resizeCanvas, 160);
+        });
+
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && !bgRafId) {
+                bgRafId = requestAnimationFrame(renderNeural);
+            }
+        });
+
+        bgRafId = requestAnimationFrame(renderNeural);
+    }
+}
+
+/* --------------------------------------------------
+   10. Contact form
    -------------------------------------------------- */
 
 const contactForm = document.getElementById('ctForm');

@@ -57,6 +57,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+    <canvas id="neuralBg" class="neural-bg" aria-hidden="true"></canvas>
 
     <!-- ===== Floating top nav ===== -->
     <header class="topnav">
@@ -95,7 +96,9 @@
                 </div>
 
                 <div class="model-card-wrap">
+                    <div class="model-card-aura" aria-hidden="true"></div>
                     <article class="model-card" id="modelCard" aria-label="Model card for Gokul S">
+                        <div class="model-sheen" aria-hidden="true"></div>
                         <div class="model-topbar" aria-hidden="true">
                             <span class="window-dot window-dot-red"></span>
                             <span class="window-dot window-dot-amber"></span>
@@ -108,12 +111,12 @@
                         </div>
                         <dl class="model-rows">
                             <div class="model-row mc-row" style="--i: 1">
-                                <dt>Task</dt>
-                                <dd>ML engineering, data analysis, full-stack AI apps</dd>
+                                <dt>Focus</dt>
+                                <dd>Machine Learning, Data Science &amp; Full-Stack AI</dd>
                             </div>
                             <div class="model-row mc-row" style="--i: 2">
-                                <dt>Languages</dt>
-                                <dd>Python, SQL, C / C++</dd>
+                                <dt>Core Stack</dt>
+                                <dd>Python, SQL, scikit-learn, TensorFlow, FastAPI</dd>
                             </div>
                             <div class="model-row mc-row" style="--i: 3">
                                 <dt>Trained on</dt>
@@ -121,23 +124,19 @@
                             </div>
                             <div class="model-row mc-row" style="--i: 4">
                                 <dt>Fine-tuned at</dt>
-                                <dd>Pricol Limited (software intern)</dd>
+                                <dd>Software Intern, Pricol Limited</dd>
                             </div>
                             <div class="model-row mc-row" style="--i: 5">
-                                <dt>Best run</dt>
+                                <dt>Flagship Build</dt>
                                 <dd>Redrob Candidate Ranking Engine</dd>
                             </div>
                             <div class="model-row mc-row" style="--i: 6">
-                                <dt>Inference</dt>
+                                <dt>Location</dt>
                                 <dd>Coimbatore, India</dd>
                             </div>
                             <div class="model-row mc-row" style="--i: 7">
-                                <dt>Limitations</dt>
-                                <dd>Still learning; always asks for feedback</dd>
-                            </div>
-                            <div class="model-row mc-row" style="--i: 8">
                                 <dt>Status</dt>
-                                <dd>Available for internships</dd>
+                                <dd>Open to ML &amp; Data Science internships</dd>
                             </div>
                         </dl>
                     </article>
@@ -149,9 +148,9 @@
                 <h2 id="about-title">About me</h2>
                 <div class="about-grid">
                     <div class="about-text">
-                        <p>I'm Gokul, a final-year B.Tech student in AI &amp; Data Science at Anna University Regional Campus, Coimbatore. I like turning ideas into working systems, from ranking engines and AI safety tools to IoT healthcare monitoring and trip-planning apps.</p>
-                        <p>My internship at Pricol Limited taught me to work with real engineering data. I built a tool that mapped SRD features to test-case databases and exposed coverage gaps.</p>
-                        <p>I care about ML that is explainable and works end to end: clean data, a solid model, and an interface people can actually use.</p>
+                        <p>I'm Gokul S, a final-year B.Tech student specializing in Artificial Intelligence &amp; Data Science at Anna University Regional Campus, Coimbatore. I design and build end-to-end intelligent systems—ranging from explainable candidate ranking engines and generative AI safety supervisors to interactive analytics pipelines and IoT healthcare monitoring.</p>
+                        <p>During my software internship at Pricol Limited's Technology Centre, I worked with production engineering datasets and built an automated analysis tool that mapped Software Requirement Document (SRD) features against test-case databases to uncover verification coverage gaps.</p>
+                        <p>My focus is practical, explainable machine learning: clean data engineering, transparent model decisions, and reliable full-stack interfaces built with Python, FastAPI, and modern ML tooling so AI systems work seamlessly in real-world workflows.</p>
                     </div>
                     <div class="about-facts">
                         <div class="fact-grid">
@@ -191,24 +190,15 @@
                             <h3>Redrob Candidate Ranking Engine</h3>
                             <span class="tag tag-blue">AI / ML</span>
                         </header>
-                        <p>An explainable ranking engine that picks the top 100 candidates for a Senior AI Engineer role from 100,000+ candidate profiles. It goes beyond keyword matching by combining an 8-dimension Talent DNA model, verified skill checks, behavioural signals and anomaly detection, and it writes evidence-backed reasoning for every candidate.</p>
+                        <p>Explainable ranking engine that selects the top 100 Senior AI Engineer candidates from 100,000+ profiles using multi-dimensional Talent DNA scoring, skill verification, and anomaly detection.</p>
                         <footer>
-                            <a href="https://candidaterankengine.streamlit.app/" target="_blank" rel="noopener">Live demo</a>
-                            <a href="https://github.com/Gokul-S2305/Candidate_rank_engine" target="_blank" rel="noopener">Source</a>
+                            <a href="https://github.com/Gokul-S2305/Candidate_rank_engine" target="_blank" rel="noopener">GitHub Repo</a>
                         </footer>
                     </div>
                     <dl class="proj-details">
                         <div>
-                            <dt>Built for</dt>
-                            <dd>Redrob hackathon</dd>
-                        </div>
-                        <div>
-                            <dt>Method</dt>
-                            <dd>Talent DNA scoring, skill-truth verification, honeypot and risk detection, confidence scoring</dd>
-                        </div>
-                        <div>
-                            <dt>Performance</dt>
-                            <dd>About 30 seconds for 100K candidates, under 500 MB memory, CPU only, deterministic</dd>
+                            <dt>Scope</dt>
+                            <dd>100K+ profiles ranked in ~30s, CPU-only, deterministic</dd>
                         </div>
                         <div>
                             <dt>Stack</dt>
@@ -223,19 +213,15 @@
                             <h3>RAI-MSS: Responsible AI Supervisor</h3>
                             <span class="tag tag-coral">AI safety</span>
                         </header>
-                        <p>A multi-layer safety system for ethical Generative AI use. A Chrome extension watches interactions on sites like ChatGPT, Claude and Gemini, flags crisis language and shows a supportive intervention. A FastAPI backend scores risk and detects personal data such as Aadhaar and PAN numbers, and an admin dashboard shows safety trends.</p>
+                        <p>Multi-layer Generative AI safety system featuring a Chrome extension, FastAPI risk-scoring and PII detection backend, and an analytics dashboard.</p>
                         <dl>
                             <div>
-                                <dt>Components</dt>
-                                <dd>Chrome extension, FastAPI + SQLite backend, analytics dashboard</dd>
-                            </div>
-                            <div>
-                                <dt>Features</dt>
-                                <dd>Risk scoring, sentiment analysis, PII detection, helpline links</dd>
+                                <dt>Stack</dt>
+                                <dd>Chrome Extension, FastAPI, SQLite</dd>
                             </div>
                         </dl>
                         <footer>
-                            <a href="https://github.com/Gokul-S2305/RAI-MSS" target="_blank" rel="noopener">Source</a>
+                            <a href="https://github.com/Gokul-S2305/RAI-MSS" target="_blank" rel="noopener">GitHub Repo</a>
                         </footer>
                     </article>
 
@@ -244,15 +230,15 @@
                             <h3>Gojo Trip Planner</h3>
                             <span class="tag tag-green">Full-stack</span>
                         </header>
-                        <p>A group trip platform with user auth, map-based recommendations, budget and expense tracking, real-time chat, shared media and PDF export.</p>
+                        <p>Group trip-planning platform with authentication, map recommendations, budget tracking, real-time chat, and PDF export.</p>
                         <dl>
                             <div>
                                 <dt>Stack</dt>
-                                <dd>Python, Maps API, real-time messaging</dd>
+                                <dd>Python, Maps API, Real-time Messaging</dd>
                             </div>
                         </dl>
                         <footer>
-                            <a href="https://github.com/Gokul-S2305/Gojo_V2" target="_blank" rel="noopener">Source</a>
+                            <a href="https://github.com/Gokul-S2305/Gojo_V2" target="_blank" rel="noopener">GitHub Repo</a>
                         </footer>
                     </article>
 
@@ -261,15 +247,11 @@
                             <h3>Aadhaar RSC Risk Monitoring System</h3>
                             <span class="tag tag-amber">Hackathon</span>
                         </header>
-                        <p>Decision-support tool for the UIDAI Aadhaar Hackathon (Policy Decision Support track). It computes a Right-to-Service Continuity Index from address and biometric update load and age-group risk, then recommends actions such as update camps or mobile service teams.</p>
+                        <p>UIDAI Aadhaar Hackathon decision-support tool computing a Right-to-Service Continuity Index from update load and age-group risk to guide field deployments.</p>
                         <dl>
                             <div>
                                 <dt>Stack</dt>
                                 <dd>Python, pandas, matplotlib, seaborn, ttkbootstrap</dd>
-                            </div>
-                            <div>
-                                <dt>Method</dt>
-                                <dd>Service load weighted 0.6 address / 0.4 biometric, scaled by age risk</dd>
                             </div>
                         </dl>
                         <footer>
@@ -282,7 +264,7 @@
                             <h3>Sales Performance Dashboard</h3>
                             <span class="tag tag-teal">Analytics</span>
                         </header>
-                        <p>Analysis of 2,823 sales records with 25 features. KPIs, monthly trend, product line, top customers, country and territory views, with filters for country, product line, territory, deal size and year.</p>
+                        <p>Interactive analysis of 2,823 sales records tracking KPIs, monthly trends, product lines, and regional territory performance.</p>
                         <dl>
                             <div>
                                 <dt>Stack</dt>
@@ -290,8 +272,7 @@
                             </div>
                         </dl>
                         <footer>
-                            <a href="https://github.com/Gokul-S2305/sales-dashboard-analysis" target="_blank" rel="noopener">Source</a>
-                            <a href="https://public.tableau.com/views/SalesPerformanceDashboard_17808516439510/SALESPERFORMANCEDASHBOARD" target="_blank" rel="noopener">Tableau dashboard</a>
+                            <a href="https://github.com/Gokul-S2305/sales-dashboard-analysis" target="_blank" rel="noopener">GitHub Repo</a>
                         </footer>
                     </article>
 
@@ -300,20 +281,18 @@
                             <h3>House Price Predictor</h3>
                             <span class="tag tag-blue">ML</span>
                         </header>
-                        <p>Regression models for housing prices, with exploratory analysis of the dataset and an interactive prediction interface.</p>
+                        <p>Regression modeling pipeline with exploratory data analysis and an interactive price prediction interface.</p>
                         <dl>
                             <div>
                                 <dt>Stack</dt>
-                                <dd>Python, regression, data analysis</dd>
+                                <dd>Python, Regression, Data Analysis</dd>
                             </div>
                         </dl>
                         <footer>
-                            <a href="https://github.com/Gokul-S2305/HPP" target="_blank" rel="noopener">Source</a>
+                            <a href="https://github.com/Gokul-S2305/HPP" target="_blank" rel="noopener">GitHub Repo</a>
                         </footer>
                     </article>
                 </div>
-
-                <p class="also-built">Also built: SmartMed IoT healthcare monitoring system; entries for SIH 2026 (Dr.NeuroNova), ISRO Bharatiya Antariksh Hackathon 2026 and NTRO PS 26161.</p>
             </section>
 
             <!-- ===== Stack ===== -->
@@ -323,10 +302,10 @@
                 <div class="marquee" aria-hidden="true">
                     <div class="marquee-track">
                         <div class="marquee-group">
-                            <span>Python</span><span>SQL</span><span>scikit-learn</span><span>TensorFlow</span><span>FastAPI</span><span>Streamlit</span><span>pandas</span><span>NumPy</span><span>Tableau</span><span>MongoDB</span><span>PostgreSQL</span><span>RAG</span><span>IoT</span>
+                            <span>Python</span><span>SQL</span><span>Java</span><span>scikit-learn</span><span>TensorFlow</span><span>FastAPI</span><span>Streamlit</span><span>pandas</span><span>NumPy</span><span>Tableau</span><span>MongoDB</span><span>PostgreSQL</span><span>RAG</span><span>IoT</span>
                         </div>
                         <div class="marquee-group">
-                            <span>Python</span><span>SQL</span><span>scikit-learn</span><span>TensorFlow</span><span>FastAPI</span><span>Streamlit</span><span>pandas</span><span>NumPy</span><span>Tableau</span><span>MongoDB</span><span>PostgreSQL</span><span>RAG</span><span>IoT</span>
+                            <span>Python</span><span>SQL</span><span>Java</span><span>scikit-learn</span><span>TensorFlow</span><span>FastAPI</span><span>Streamlit</span><span>pandas</span><span>NumPy</span><span>Tableau</span><span>MongoDB</span><span>PostgreSQL</span><span>RAG</span><span>IoT</span>
                         </div>
                     </div>
                 </div>
@@ -336,6 +315,7 @@
                         <h3>Languages</h3>
                         <ul class="chip-list">
                             <li>Python</li>
+                            <li>Java</li>
                             <li>SQL</li>
                             <li>C / C++</li>
                         </ul>

@@ -65,9 +65,9 @@ const typedEl = document.getElementById('typedText');
 
 if (typedEl) {
     const phrases = [
-        'building ranking engines',
+        'building AI & ML systems',
+        'analyzing data for insights',
         'shipping full-stack AI apps',
-        'working with IoT data',
         'exploring RAG applications'
     ];
 

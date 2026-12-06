@@ -273,7 +273,6 @@ function bindTilt3D(selector, maxDeg, liftPx) {
     });
 }
 
-bindTilt3D('.proj-featured', 4.5, 8);
 bindTilt3D('.proj-grid .proj', 7.5, 10);
 bindTilt3D('.fact-tile', 10, 10);
 bindTilt3D('.cred-card', 6.5, 8);

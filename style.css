@@ -724,6 +724,7 @@ h2::after {
     position: relative;
     display: flex;
     flex-direction: column;
+    height: 100%;
     padding: 1.6rem;
     border: 1px solid var(--rule);
     border-radius: var(--radius-card);
@@ -860,7 +861,7 @@ h2::after {
 }
 
 .proj dl {
-    margin-top: 0.25rem;
+    margin-top: 0.9rem;
 }
 
 .proj dl > div {
@@ -915,8 +916,8 @@ h2::after {
 .proj-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     gap: 1.25rem;
-    margin-top: 1.25rem;
     perspective: 1200px;
 }
 
@@ -1376,6 +1377,7 @@ h2::after {
 
     .proj-grid {
         grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
     }
 
     .stack-grid {

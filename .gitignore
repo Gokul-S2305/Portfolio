@@ -1,0 +1,30 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Node / local test tooling
+node_modules/
+
+# Local test and screenshot artifacts
+*.log
+shot-*.png
+section-*.png
+verify-*.png
+check-*.png
+projects-*.png
+crop-*.png
+cdp-*.js
+check-*.js
+verify*.js
+
+# Local environment files
+.env
+.env.*

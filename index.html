@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gokul S — AI & Data Science</title>
+    <title>Gokul S | AI &amp; Data Science Portfolio</title>
     <meta name="description"
-        content="Portfolio of Gokul S — AI & Data Science Student, Python Developer, ML Enthusiast" />
+        content="Gokul S builds machine learning tools and analytics dashboards that show how a result was reached. B.Tech AI &amp; Data Science at Anna University Regional Campus, Coimbatore, graduating in 2027." />
+    <link rel="canonical" href="https://gokul-s2305.github.io/Portfolio/" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -14,16 +15,26 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gokul-s2305.github.io/Portfolio/" />
-    <meta property="og:title" content="Gokul S — AI &amp; Data Science Student" />
-    <meta property="og:description" content="Portfolio of Gokul S — B.Tech AI &amp; Data Science Student at Anna University. Python, Machine Learning, Deep Learning, IoT." />
-    <meta property="og:image" content="https://gokul-s2305.github.io/Portfolio/favicon.svg" />
+    <meta property="og:title" content="Gokul S | AI &amp; Data Science Portfolio" />
+    <meta property="og:description"
+        content="I build machine learning tools and analytics dashboards that help people understand how a result was reached. B.Tech AI &amp; Data Science, graduating in 2027." />
+    <meta property="og:image" content="https://gokul-s2305.github.io/Portfolio/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"
+        content="Gokul S, AI and Data Science, with a Talent DNA preview from the Redrob Candidate Ranking Engine." />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:url" content="https://gokul-s2305.github.io/Portfolio/" />
-    <meta name="twitter:title" content="Gokul S — AI &amp; Data Science Student" />
-    <meta name="twitter:description" content="Portfolio of Gokul S — B.Tech AI &amp; Data Science Student at Anna University. Python, Machine Learning, Deep Learning, IoT." />
-    <meta name="twitter:image" content="https://gokul-s2305.github.io/Portfolio/favicon.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gokul S | AI &amp; Data Science Portfolio" />
+    <meta name="twitter:description"
+        content="Machine learning tools and analytics dashboards that show how a result was reached. B.Tech AI &amp; Data Science, graduating in 2027." />
+    <meta name="twitter:image" content="https://gokul-s2305.github.io/Portfolio/og-image.png" />
+    <meta name="twitter:image:alt"
+        content="Gokul S, AI and Data Science, with a Talent DNA preview from the Redrob Candidate Ranking Engine." />
+
+    <meta name="theme-color" content="#2340F0" />
 
     <!-- Structured Data (JSON-LD Person Schema) -->
     <script type="application/ld+json">
@@ -32,16 +43,24 @@
       "@type": "Person",
       "name": "Gokul S",
       "jobTitle": "AI & Data Science Student",
+      "description": "Builds machine learning tools and analytics dashboards that make results explainable.",
+      "url": "https://gokul-s2305.github.io/Portfolio/",
+      "email": "mailto:gokul.sakunthala@gmail.com",
       "alumniOf": {
-        "@type": "EducationalOrganization",
+        "@type": "CollegeOrUniversity",
         "name": "Anna University Regional Campus, Coimbatore"
       },
+      "knowsAbout": [
+        "Machine learning",
+        "Data analytics",
+        "Python",
+        "FastAPI",
+        "Tableau"
+      ],
       "sameAs": [
         "https://www.linkedin.com/in/gokul-s-1a1b93290",
         "https://github.com/Gokul-S2305"
-      ],
-      "email": "mailto:gokul.sakunthala@gmail.com",
-      "url": "https://gokul-s2305.github.io/Portfolio/"
+      ]
     }
     </script>
 
@@ -56,23 +75,26 @@
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
     <canvas id="neuralBg" class="neural-bg" aria-hidden="true"></canvas>
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
     <!-- ===== Floating top nav ===== -->
     <header class="topnav">
         <a class="brand" href="#top">Gokul S</a>
-        <nav class="topnav-links" aria-label="Primary">
+        <nav class="topnav-links" id="primaryNav" aria-label="Primary">
             <span class="nav-pill" aria-hidden="true"></span>
             <a href="#about">About</a>
             <a href="#work">Projects</a>
-            <a href="#stack">Stack</a>
             <a href="#experience">Experience</a>
             <a href="#education">Education</a>
-            <a href="#credentials">Credentials</a>
             <a href="#contact">Contact</a>
+            <a class="nav-resume-mobile" href="resume.pdf" download>Résumé</a>
         </nav>
-        <a class="btn btn-primary nav-resume" href="resume.pdf" download>Resume</a>
+        <a class="btn btn-primary nav-resume" href="resume.pdf" download>Résumé</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav"
+            aria-label="Open menu">
+            <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
     </header>
 
     <!-- ===== Main ===== -->
@@ -82,59 +104,42 @@
             <!-- ===== Hero ===== -->
             <section id="top" class="hero" aria-labelledby="hero-title">
                 <div class="hero-text">
-                    <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to Data Analytics, AI &amp; ML roles</p>
-                    <h1 id="hero-title">I turn data, AI, and machine learning into working products.</h1>
-                    <p class="currently">Currently:
-                        <span id="typedText" class="typed-text" aria-hidden="true">building AI &amp; ML systems</span><span class="caret" aria-hidden="true"></span>
-                        <span class="visually-hidden">Currently: building AI &amp; ML systems, analyzing data for insights, shipping full-stack AI apps, exploring RAG applications.</span>
-                    </p>
-                    <p class="lede">Final-year B.Tech student in AI &amp; Data Science (CGPA 8.2). Building across data analytics, artificial intelligence, and machine learning with Python, SQL, Tableau, scikit-learn, TensorFlow, and FastAPI. Previously a software intern at Pricol Limited.</p>
+                    <h1 id="hero-title">Gokul S</h1>
+                    <p class="hero-intro">I build machine learning tools and analytics dashboards that help people
+                        understand how a result was reached. My projects include an explainable candidate ranking
+                        engine, an AI safety supervisor, and an interactive sales dashboard.</p>
+                    <p class="hero-meta">B.Tech AI &amp; Data Science <span aria-hidden="true">·</span> Graduating in 2027 <span aria-hidden="true">·</span> Coimbatore, India</p>
+                    <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to entry-level AI,
+                        ML, data analytics &amp; software roles</p>
                     <div class="hero-actions">
-                        <a class="btn btn-primary magnetic" href="#work">See projects</a>
-                        <a class="btn btn-outline magnetic" href="#contact">Get in touch</a>
+                        <a class="btn btn-primary" href="#work">View projects</a>
+                        <a class="btn btn-outline" href="resume.pdf" download>Download résumé</a>
                     </div>
                 </div>
 
-                <div class="model-card-wrap">
-                    <div class="model-card-aura" aria-hidden="true"></div>
-                    <article class="model-card" id="modelCard" aria-label="Model card for Gokul S">
-                        <div class="model-sheen" aria-hidden="true"></div>
-                        <div class="model-topbar" aria-hidden="true">
-                            <span class="window-dot window-dot-red"></span>
-                            <span class="window-dot window-dot-amber"></span>
-                            <span class="window-dot window-dot-green"></span>
-                            <span class="model-filename">gokul-s.model</span>
+                <div class="hero-visual">
+                    <article class="hero-card" id="heroCard" aria-labelledby="hero-card-title">
+                        <div class="hero-card-grid" aria-hidden="true"></div>
+                        <header class="hero-card-head">
+                            <span class="hero-card-file">gokul.s · applied AI</span>
+                            <span class="hero-card-status"><span class="live-dot" aria-hidden="true"></span>2027</span>
+                        </header>
+                        <div class="hero-orbit" aria-hidden="true">
+                            <span class="orbit-sweep"></span>
+                            <span class="orbit-ring orbit-ring--outer"></span>
+                            <span class="orbit-ring orbit-ring--inner"></span>
+                            <span class="orbit-node orbit-node--one">Ranking</span>
+                            <span class="orbit-node orbit-node--two">Safety</span>
+                            <span class="orbit-node orbit-node--three">Analytics</span>
+                            <span class="orbit-core">GS</span>
                         </div>
-                        <div class="model-head mc-row" style="--i: 0">
-                            <span class="model-name">Gokul-S</span>
-                            <span class="version-pill">v2026</span>
+                        <div class="hero-card-body">
+                            <p class="hero-card-kicker">What I keep coming back to</p>
+                            <p id="hero-card-title" class="hero-card-title">Models that show their work.</p>
+                            <p class="hero-card-text">Evidence over vibes, guardrails before deployment, and
+                                dashboards that answer a question.</p>
                         </div>
-                        <dl class="model-rows">
-                            <div class="model-row mc-row" style="--i: 1">
-                                <dt>Focus</dt>
-                                <dd>Data Analytics, AI &amp; Machine Learning</dd>
-                            </div>
-                            <div class="model-row mc-row" style="--i: 2">
-                                <dt>Core Stack</dt>
-                                <dd>Python, SQL, Java, pandas, scikit-learn, TensorFlow, Tableau</dd>
-                            </div>
-                            <div class="model-row mc-row" style="--i: 3">
-                                <dt>Trained on</dt>
-                                <dd>B.Tech AI &amp; Data Science, Anna University (CGPA 8.2)</dd>
-                            </div>
-                            <div class="model-row mc-row" style="--i: 4">
-                                <dt>Fine-tuned at</dt>
-                                <dd>Software Intern, Pricol Limited</dd>
-                            </div>
-                            <div class="model-row mc-row" style="--i: 5">
-                                <dt>Location</dt>
-                                <dd>Coimbatore, India</dd>
-                            </div>
-                            <div class="model-row mc-row" style="--i: 6">
-                                <dt>Status</dt>
-                                <dd>Open to Data Analytics, AI &amp; ML opportunities</dd>
-                            </div>
-                        </dl>
+                        <a class="hero-card-link" href="#work">Explore projects <span aria-hidden="true">→</span></a>
                     </article>
                 </div>
             </section>
@@ -142,220 +147,173 @@
             <!-- ===== About ===== -->
             <section id="about" aria-labelledby="about-title">
                 <h2 id="about-title">About me</h2>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>I'm Gokul S, a final-year B.Tech student specializing in Artificial Intelligence &amp; Data Science at Anna University Regional Campus, Coimbatore. I design and build end-to-end intelligent systems—ranging from explainable candidate ranking engines and generative AI safety supervisors to interactive analytics pipelines and IoT healthcare monitoring.</p>
-                        <p>During my software internship at Pricol Limited's Technology Centre, I worked with production engineering datasets and built an automated analysis tool that mapped Software Requirement Document (SRD) features against test-case databases to uncover verification coverage gaps.</p>
-                        <p>My focus is practical, explainable machine learning: clean data engineering, transparent model decisions, and reliable full-stack interfaces built with Python, FastAPI, and modern ML tooling so AI systems work seamlessly in real-world workflows.</p>
-                    </div>
-                    <div class="about-facts">
-                        <div class="fact-grid">
-                            <div class="fact-tile">
-                                <span class="fact-value">CGPA 8.2</span>
-                                <span class="fact-label">Anna University</span>
-                            </div>
-                            <div class="fact-tile">
-                                <span class="fact-value"><span id="projectsCount">5+</span></span>
-                                <span class="fact-label">Projects built</span>
-                            </div>
-                            <div class="fact-tile">
-                                <span class="fact-value">Coimbatore</span>
-                                <span class="fact-label">Location</span>
-                            </div>
-                            <div class="fact-tile">
-                                <span class="fact-value">Python</span>
-                                <span class="fact-label">Main language</span>
-                            </div>
+                <p class="about-lede">I'm Gokul S, an AI &amp; Data Science student in Coimbatore who likes taking models
+                    out of notebooks and turning them into tools people can actually question. I care about the
+                    <em>why</em> behind a result: ranking candidates with evidence instead of vibes, catching risky AI
+                    output before it ships, and building dashboards that answer a business question instead of just
+                    drawing charts. I'm graduating in 2027, I've interned at Pricol Limited, and I'm looking for
+                    entry-level AI, ML, data analytics or software work where I can learn fast and ship carefully.</p>
+
+                <div id="stack" class="skills-block">
+                    <h3>Skills, by how I use them</h3>
+                    <dl class="skills-groups">
+                        <div>
+                            <dt>Analysis</dt>
+                            <dd>Python, pandas, NumPy, SQL, matplotlib, seaborn</dd>
                         </div>
-                        <ul class="about-links">
-                            <li><a href="https://github.com/Gokul-S2305" target="_blank" rel="noopener">GitHub</a></li>
-                            <li><a href="https://www.linkedin.com/in/gokul-s-1a1b93290" target="_blank" rel="noopener">LinkedIn</a></li>
-                            <li><a href="mailto:gokul.sakunthala@gmail.com">Email</a></li>
-                        </ul>
-                    </div>
+                        <div>
+                            <dt>Machine learning</dt>
+                            <dd>scikit-learn, TensorFlow/Keras, regression, classification, feature engineering</dd>
+                        </div>
+                        <div>
+                            <dt>Serving applications</dt>
+                            <dd>FastAPI, Streamlit, Flask</dd>
+                        </div>
+                        <div>
+                            <dt>Dashboards</dt>
+                            <dd>Tableau</dd>
+                        </div>
+                        <div>
+                            <dt>Data stores</dt>
+                            <dd>PostgreSQL, MongoDB, SQLite</dd>
+                        </div>
+                        <div>
+                            <dt>Workflow</dt>
+                            <dd>Git, GitHub, VS Code</dd>
+                        </div>
+                    </dl>
                 </div>
             </section>
 
             <!-- ===== Projects ===== -->
             <section id="work" aria-labelledby="work-title">
                 <h2 id="work-title">Projects</h2>
+                <p class="section-note">Explainable AI, responsible AI, analytics and full-stack data apps.</p>
 
-                <div class="proj-grid">
-                    <article class="proj">
-                        <header>
+                <div class="more-grid project-grid">
+                    <article class="mini-project" id="project-redrob">
+                        <div class="project-thumb project-thumb--rank" aria-hidden="true">
+                            <span class="thumb-kicker">Talent DNA</span>
+                            <div class="thumb-chips"><span>Technical</span><span>Trust</span><span>Risk</span></div>
+                            <span class="thumb-arrow">evidence → shortlist</span>
+                        </div>
+                        <header class="mini-head">
                             <h3>Redrob Candidate Ranking Engine</h3>
                             <span class="tag tag-blue">AI / ML</span>
                         </header>
-                        <p>Explainable ranking engine selecting top 100 Senior AI Engineer candidates from 100K+ profiles via Talent DNA scoring, skill verification, and anomaly detection.</p>
-                        <dl>
-                            <div>
-                                <dt>Stack</dt>
-                                <dd>Python, Streamlit</dd>
-                            </div>
-                        </dl>
-                        <footer>
-                            <a href="https://github.com/Gokul-S2305/Candidate_rank_engine" target="_blank" rel="noopener">GitHub Repo</a>
-                        </footer>
+                        <p>Explainable ranking for a Senior AI Engineer role: eight Talent DNA dimensions, verified
+                            skills, anomaly checks and a top-100 shortlist with reasoning for every row.</p>
+                        <p class="mini-stack">Python · Streamlit</p>
+                        <div class="mini-links">
+                            <a href="https://candidaterankengine.streamlit.app/" target="_blank" rel="noopener">Open
+                                demo<span class="visually-hidden"> (may require Streamlit sign-in)</span></a>
+                            <a href="https://github.com/Gokul-S2305/Candidate_rank_engine" target="_blank"
+                                rel="noopener">Read code</a>
+                        </div>
                     </article>
 
-                    <article class="proj">
-                        <header>
+                    <article class="mini-project" id="project-raimss">
+                        <div class="project-thumb project-thumb--safety" aria-hidden="true">
+                            <span class="thumb-step">Input</span>
+                            <span class="thumb-line"></span>
+                            <span class="thumb-step">Risk</span>
+                            <span class="thumb-line"></span>
+                            <span class="thumb-step thumb-step--alert">Alert</span>
+                        </div>
+                        <header class="mini-head">
                             <h3>RAI-MSS: Responsible AI Supervisor</h3>
                             <span class="tag tag-coral">AI safety</span>
                         </header>
-                        <p>Multi-layer Generative AI safety system featuring a Chrome extension, FastAPI risk-scoring and PII detection backend, and an analytics dashboard.</p>
-                        <dl>
-                            <div>
-                                <dt>Stack</dt>
-                                <dd>Chrome Extension, FastAPI, SQLite</dd>
-                            </div>
-                        </dl>
-                        <footer>
-                            <a href="https://github.com/Gokul-S2305/RAI-MSS" target="_blank" rel="noopener">GitHub Repo</a>
-                        </footer>
+                        <p>Four-member team project: a Chrome extension, a FastAPI risk service and an analytics
+                            dashboard. Flags PII, crisis language and unhealthy AI dependency in real time.</p>
+                        <p class="mini-stack">FastAPI · SQLite · Chrome extension</p>
+                        <div class="mini-links">
+                            <a href="https://github.com/Gokul-S2305/RAI-MSS" target="_blank" rel="noopener">Read
+                                code</a>
+                        </div>
                     </article>
 
-                    <article class="proj">
-                        <header>
-                            <h3>Gojo Trip Planner</h3>
-                            <span class="tag tag-green">Full-stack</span>
-                        </header>
-                        <p>Group trip-planning platform with authentication, map recommendations, budget tracking, real-time chat, and PDF export.</p>
-                        <dl>
-                            <div>
-                                <dt>Stack</dt>
-                                <dd>Python, Maps API, Real-time Messaging</dd>
-                            </div>
-                        </dl>
-                        <footer>
-                            <a href="https://github.com/Gokul-S2305/Gojo_V2" target="_blank" rel="noopener">GitHub Repo</a>
-                        </footer>
-                    </article>
-
-                    <article class="proj">
-                        <header>
-                            <h3>Aadhaar RSC Risk Monitoring System</h3>
-                            <span class="tag tag-amber">Hackathon</span>
-                        </header>
-                        <p>UIDAI Aadhaar Hackathon decision-support tool computing a Right-to-Service Continuity Index from update load and age-group risk to guide field deployments.</p>
-                        <dl>
-                            <div>
-                                <dt>Stack</dt>
-                                <dd>Python, pandas, matplotlib, seaborn, ttkbootstrap</dd>
-                            </div>
-                        </dl>
-                        <footer>
-                            <span class="proj-note">Repository private</span>
-                        </footer>
-                    </article>
-
-                    <article class="proj">
-                        <header>
+                    <article class="mini-project" id="project-sales">
+                        <img class="project-thumb project-thumb--img" src="assets/sales-dashboard.png" width="1365"
+                            height="785" alt="Preview of the Sales Performance Dashboard in Tableau" loading="lazy"
+                            decoding="async" />
+                        <header class="mini-head">
                             <h3>Sales Performance Dashboard</h3>
                             <span class="tag tag-teal">Analytics</span>
                         </header>
-                        <p>Interactive analysis of 2,823 sales records tracking KPIs, monthly trends, product lines, and regional territory performance.</p>
-                        <dl>
-                            <div>
-                                <dt>Stack</dt>
-                                <dd>Python, pandas, Tableau Public</dd>
-                            </div>
-                        </dl>
-                        <footer>
-                            <a href="https://github.com/Gokul-S2305/sales-dashboard-analysis" target="_blank" rel="noopener">GitHub Repo</a>
-                            <a href="https://public.tableau.com/views/SalesPerformanceDashboard_17808516439510/SALESPERFORMANCEDASHBOARD" target="_blank" rel="noopener">Tableau dashboard</a>
-                        </footer>
+                        <p>Business-question dashboard: which product lines and territories drive revenue? 2,823
+                            records cleaned in pandas and explored in Tableau with KPI cards and interactive filters.
+                        </p>
+                        <p class="mini-stack">Python · pandas · Tableau</p>
+                        <div class="mini-links">
+                            <a class="mini-link-primary"
+                                href="https://public.tableau.com/views/SalesPerformanceDashboard_17808516439510/SALESPERFORMANCEDASHBOARD"
+                                target="_blank" rel="noopener">Open Tableau dashboard</a>
+                            <a href="https://github.com/Gokul-S2305/sales-dashboard-analysis" target="_blank"
+                                rel="noopener">Read code</a>
+                        </div>
                     </article>
 
-                    <article class="proj">
-                        <header>
+                    <article class="mini-project" id="project-gojo">
+                        <div class="project-thumb project-thumb--route" aria-hidden="true">
+                            <span class="route-stop">Plan</span>
+                            <span class="route-line"></span>
+                            <span class="route-stop">Budget</span>
+                            <span class="route-line"></span>
+                            <span class="route-stop">Export</span>
+                        </div>
+                        <header class="mini-head">
+                            <h3>Gojo Trip Planner</h3>
+                            <span class="tag tag-green">Full stack</span>
+                        </header>
+                        <p>Group trip planner: create a trip with a join code, add itinerary items and shared
+                            expenses, chat in real time, then export the itinerary and budget as a PDF.</p>
+                        <p class="mini-stack">FastAPI · SQLModel · ReportLab</p>
+                        <div class="mini-links">
+                            <a href="https://github.com/Gokul-S2305/Gojo_V2" target="_blank" rel="noopener">Read
+                                code</a>
+                        </div>
+                    </article>
+
+                    <article class="mini-project" id="project-aadhaar">
+                        <div class="project-thumb project-thumb--rsc" aria-hidden="true">
+                            <span class="thumb-kicker">Right-to-Service Continuity</span>
+                            <span class="thumb-monogram">RSC</span>
+                            <span class="thumb-foot">update load × age-group risk</span>
+                        </div>
+                        <header class="mini-head">
+                            <h3>Aadhaar RSC Risk Monitoring System</h3>
+                            <span class="tag tag-amber">Hackathon</span>
+                        </header>
+                        <p>Right-to-Service Continuity (RSC) is a composite index of Aadhaar update load and age-group
+                            risk, used to prioritise field service capacity. Built for the UIDAI Aadhaar Hackathon.
+                        </p>
+                        <p class="mini-stack">Python · pandas · ttkbootstrap</p>
+                        <p class="mini-note">Private repository</p>
+                    </article>
+
+                    <article class="mini-project" id="project-hpp">
+                        <div class="project-thumb project-thumb--house" aria-hidden="true">
+                            <svg viewBox="0 0 64 48" focusable="false">
+                                <path d="M9 22 32 5l23 17v23H9z" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linejoin="round" />
+                                <path d="M26 45V30h12v15" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span class="thumb-kicker">Ames Housing · stacked regression</span>
+                        </div>
+                        <header class="mini-head">
                             <h3>House Price Predictor</h3>
                             <span class="tag tag-blue">ML</span>
                         </header>
-                        <p>Regression modeling pipeline with exploratory data analysis and an interactive price prediction interface.</p>
-                        <dl>
-                            <div>
-                                <dt>Stack</dt>
-                                <dd>Python, Regression, Data Analysis</dd>
-                            </div>
-                        </dl>
-                        <footer>
-                            <a href="https://github.com/Gokul-S2305/HPP" target="_blank" rel="noopener">GitHub Repo</a>
-                        </footer>
+                        <p>Predicts house prices from property features with a stacked XGBoost + Random Forest + linear
+                            regression model on the Ames Housing dataset, served through Flask. My documented part
+                            was the Flask front end.</p>
+                        <p class="mini-stack">scikit-learn · XGBoost · Flask</p>
+                        <div class="mini-links">
+                            <a href="https://github.com/Gokul-S2305/HPP" target="_blank" rel="noopener">Read code</a>
+                        </div>
                     </article>
-                </div>
-            </section>
-
-            <!-- ===== Stack ===== -->
-            <section id="stack" aria-labelledby="stack-title">
-                <h2 id="stack-title">Stack</h2>
-
-                <div class="marquee" aria-hidden="true">
-                    <div class="marquee-track">
-                        <div class="marquee-group">
-                            <span>Python</span><span>SQL</span><span>Java</span><span>scikit-learn</span><span>TensorFlow</span><span>FastAPI</span><span>Streamlit</span><span>pandas</span><span>NumPy</span><span>Tableau</span><span>MongoDB</span><span>PostgreSQL</span><span>RAG</span><span>IoT</span>
-                        </div>
-                        <div class="marquee-group">
-                            <span>Python</span><span>SQL</span><span>Java</span><span>scikit-learn</span><span>TensorFlow</span><span>FastAPI</span><span>Streamlit</span><span>pandas</span><span>NumPy</span><span>Tableau</span><span>MongoDB</span><span>PostgreSQL</span><span>RAG</span><span>IoT</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stack-grid">
-                    <div class="stack-cell">
-                        <h3>Languages</h3>
-                        <ul class="chip-list">
-                            <li>Python</li>
-                            <li>Java</li>
-                            <li>SQL</li>
-                            <li>C / C++</li>
-                        </ul>
-                    </div>
-                    <div class="stack-cell">
-                        <h3>ML and AI</h3>
-                        <ul class="chip-list">
-                            <li>scikit-learn</li>
-                            <li>TensorFlow</li>
-                            <li>deep learning</li>
-                            <li>generative AI</li>
-                            <li>RAG applications</li>
-                        </ul>
-                    </div>
-                    <div class="stack-cell">
-                        <h3>Data and analytics</h3>
-                        <ul class="chip-list">
-                            <li>pandas</li>
-                            <li>NumPy</li>
-                            <li>PostgreSQL</li>
-                            <li>MongoDB</li>
-                            <li>Tableau</li>
-                            <li>matplotlib</li>
-                            <li>seaborn</li>
-                        </ul>
-                    </div>
-                    <div class="stack-cell">
-                        <h3>Serving and apps</h3>
-                        <ul class="chip-list">
-                            <li>FastAPI</li>
-                            <li>Streamlit</li>
-                            <li>Google Cloud</li>
-                            <li>Render</li>
-                        </ul>
-                    </div>
-                    <div class="stack-cell">
-                        <h3>Hardware</h3>
-                        <ul class="chip-list">
-                            <li>IoT sensors and automation</li>
-                        </ul>
-                    </div>
-                    <div class="stack-cell">
-                        <h3>Workflow</h3>
-                        <ul class="chip-list">
-                            <li>Git</li>
-                            <li>GitHub</li>
-                            <li>VS Code</li>
-                        </ul>
-                    </div>
                 </div>
             </section>
 
@@ -363,113 +321,85 @@
             <section id="experience" aria-labelledby="experience-title">
                 <h2 id="experience-title">Experience</h2>
                 <div class="timeline">
-                    <div class="tl-item tl-item--blue">
-                        <p class="tl-date">Jun – Jul 2023</p>
-                        <h3>Software Intern, Pricol Limited</h3>
+                    <article class="tl-item">
+                        <p class="tl-date">June – July 2025</p>
+                        <h3>Software Intern <span aria-hidden="true">·</span> Pricol Limited</h3>
                         <p class="row-sub">Technology Centre, Software Division</p>
-                        <p class="row-project">Project: Smart Tool Development for SRD Feature vs Test Case Database Analysis.</p>
+                        <p class="row-project">Project: smart tool development for SRD feature vs test-case database
+                            analysis.</p>
                         <ul class="row-list">
-                            <li>Built an automated tool that maps SRD features to test-case databases.</li>
-                            <li>Analysed the data to find coverage gaps between requirements and tests.</li>
-                            <li>Worked with the engineering team to act on the gaps.</li>
+                            <li>Built a tool that mapped software requirements to test cases and highlighted
+                                verification coverage gaps for the engineering team.</li>
+                            <li>Analysed requirement and test-case data to surface unverified features and inconsistent
+                                mappings.</li>
+                            <li>Produced validation reports and reviewed the uncovered requirements with the
+                                engineering team to prioritise the gaps that needed tests.</li>
                         </ul>
-                    </div>
+                    </article>
                 </div>
             </section>
 
             <!-- ===== Education ===== -->
             <section id="education" aria-labelledby="education-title">
                 <h2 id="education-title">Education</h2>
-                <div class="timeline">
-                    <div class="tl-item tl-item--blue">
-                        <p class="tl-date">2022 – now</p>
-                        <h3>B.Tech, AI &amp; Data Science</h3>
-                        <p class="row-sub">Anna University Regional Campus, Coimbatore</p>
-                        <p class="row-score">CGPA 8.2 / 10</p>
-                    </div>
-                    <div class="tl-item">
+
+                <article class="education-feature">
+                    <p class="tl-date">2023 – Present <span aria-hidden="true">·</span> Expected graduation 2027</p>
+                    <h3>B.Tech in Artificial Intelligence &amp; Data Science</h3>
+                    <p class="education-place">Anna University Regional Campus, Coimbatore</p>
+                    <p class="education-score">CGPA 8.2 / 10</p>
+                </article>
+
+                <div class="education-schools">
+                    <article>
                         <p class="tl-date">2020 – 2022</p>
                         <h3>Class XII (HSC)</h3>
-                        <p class="row-sub">Gem International School, Tiruppur</p>
-                        <p class="row-score">90.6%</p>
-                    </div>
-                    <div class="tl-item">
+                        <p>Gem International School, Tiruppur</p>
+                        <p class="school-score">90.6%</p>
+                    </article>
+                    <article>
                         <p class="tl-date">2018 – 2020</p>
                         <h3>Class X (SSLC)</h3>
-                        <p class="row-sub">Gem International School, Tiruppur</p>
-                        <p class="row-score">95.8%</p>
-                    </div>
+                        <p>Gem International School, Tiruppur</p>
+                        <p class="school-score">95.8%</p>
+                    </article>
                 </div>
             </section>
 
             <!-- ===== Credentials ===== -->
             <section id="credentials" aria-labelledby="credentials-title">
                 <h2 id="credentials-title">Credentials</h2>
-                <div class="credentials-grid">
-                    <div class="cred-card">
-                        <h3>Certifications</h3>
-                        <ul class="cred-list">
-                            <li>
-                                <strong>Generative AI</strong>
-                                <span>IBM</span>
-                            </li>
-                            <li>
-                                <strong>Building RAG Apps</strong>
-                                <span>MongoDB</span>
-                            </li>
-                            <li>
-                                <strong>MongoDB and AI Fundamentals</strong>
-                                <span>MongoDB University</span>
-                            </li>
-                            <li>
-                                <strong>Google Cloud Cyber Security</strong>
-                                <span>Google Cloud</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="cred-card">
-                        <h3>Workshops</h3>
-                        <ul class="cred-list">
-                            <li>
-                                <strong>Applied Gen AI hands-on training workshop</strong>
-                            </li>
-                            <li>
-                                <strong>Cybersecurity workshop, NIT</strong>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+                <ul class="cred-list">
+                    <li><strong>Generative AI</strong><span>IBM</span></li>
+                    <li><strong>Building RAG Apps</strong><span>MongoDB</span></li>
+                    <li><strong>MongoDB and AI Fundamentals</strong><span>MongoDB University</span></li>
+                    <li><strong>Google Cloud Cyber Security</strong><span>Google Cloud</span></li>
+                    <li><strong>Applied Gen AI hands-on training workshop</strong></li>
+                    <li><strong>Cybersecurity workshop, NIT</strong></li>
+                </ul>
             </section>
 
             <!-- ===== Contact ===== -->
             <section id="contact" class="contact-section" aria-labelledby="contact-title">
-                <h2 id="contact-title">Let's build something together.</h2>
-                <p class="contact-lede">Open to opportunities, collaborations, and Data Analytics, AI &amp; ML projects. Email is the fastest way to reach me.</p>
-                <p class="contact-email-row"><a class="contact-email" href="mailto:gokul.sakunthala@gmail.com">gokul.sakunthala@gmail.com</a></p>
-
-                <form id="ctForm" class="contact-form" novalidate>
-                    <div class="field">
-                        <label for="fi-name">Name</label>
-                        <input id="fi-name" name="name" type="text" autocomplete="name" required />
-                    </div>
-                    <div class="field">
-                        <label for="fi-email">Email</label>
-                        <input id="fi-email" name="email" type="email" autocomplete="email" required />
-                    </div>
-                    <div class="field">
-                        <label for="fi-msg">Message</label>
-                        <textarea id="fi-msg" name="message" rows="6" required></textarea>
-                    </div>
-                    <button class="btn btn-primary" id="ctSubmit" type="submit">Send message</button>
-                    <p id="ctStatus" class="form-status" role="status"></p>
-                </form>
+                <h2 id="contact-title">Contact</h2>
+                <p class="contact-lede">Let's build something together. Have a role, a project, or a question? Email is
+                    the fastest way to reach me.</p>
+                <p class="contact-email-row"><a class="contact-email"
+                        href="mailto:gokul.sakunthala@gmail.com">gokul.sakunthala@gmail.com</a></p>
+                <p class="contact-links">
+                    <a href="https://github.com/Gokul-S2305" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/gokul-s-1a1b93290" target="_blank"
+                        rel="noopener">LinkedIn</a>
+                </p>
             </section>
 
             <footer class="site-footer">
                 <p>© 2026 Gokul S</p>
                 <p class="footer-links">
+                    <a href="#education">Education</a>
+                    <a href="#credentials">Credentials</a>
+                    <a href="resume.pdf" download>Résumé</a>
                     <a href="https://github.com/Gokul-S2305" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://www.linkedin.com/in/gokul-s-1a1b93290" target="_blank" rel="noopener">LinkedIn</a>
                 </p>
             </footer>
 

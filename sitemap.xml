@@ -2,19 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gokul-s2305.github.io/Portfolio/</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://gokul-s2305.github.io/Portfolio/#about</loc>
+    <loc>https://gokul-s2305.github.io/Portfolio/#work</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gokul-s2305.github.io/Portfolio/#skills</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://gokul-s2305.github.io/Portfolio/#experience</loc>
@@ -22,17 +17,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gokul-s2305.github.io/Portfolio/#projects</loc>
+    <loc>https://gokul-s2305.github.io/Portfolio/#about</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gokul-s2305.github.io/Portfolio/#education</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://gokul-s2305.github.io/Portfolio/#certs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
